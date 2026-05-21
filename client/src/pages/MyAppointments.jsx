@@ -23,7 +23,7 @@ export default function MyAppointments() {
     <div>
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-2xl font-bold">My Appointments</h2>
-        <Link to="/dashboard/book" className="btn-primary"><FiPlus /> New booking</Link>
+        <Link to="/app/book" className="btn-primary"><FiPlus /> New booking</Link>
       </div>
 
       {loading ? (
@@ -31,7 +31,7 @@ export default function MyAppointments() {
       ) : list.length === 0 ? (
         <div className="card text-center py-10">
           <p className="text-slate-500">No appointments yet.</p>
-          <Link to="/dashboard/book" className="btn-primary mt-4 inline-flex">Book your first session</Link>
+          <Link to="/app/book" className="btn-primary mt-4 inline-flex">Book your first session</Link>
         </div>
       ) : (
         <div className="grid gap-4">

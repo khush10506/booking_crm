@@ -2,10 +2,12 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import PublicLayout from './layouts/PublicLayout';
 import DashboardLayout from './layouts/DashboardLayout';
 import ProtectedRoute from './routes/ProtectedRoute';
+
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
-import { About, Contact, Services } from './pages/StaticPages';
+import { FeaturesPage, PricingPage, AboutPage } from './pages/StaticPages';
+
 import { UserDashboard, SupportDashboard } from './pages/dashboards';
 import BookingWizard from './pages/BookingWizard';
 import MyAppointments from './pages/MyAppointments';
@@ -21,59 +23,70 @@ import TicketsAdmin from './pages/TicketsAdmin';
 export default function App() {
   return (
     <Routes>
+      {/* ── Public marketing routes ───────────────────────────── */}
       <Route element={<PublicLayout />}>
         <Route index element={<Home />} />
-        <Route path="services" element={<Services />} />
-        <Route path="about" element={<About />} />
-        <Route path="contact" element={<Contact />} />
+        <Route path="features" element={<FeaturesPage />} />
+        <Route path="pricing" element={<PricingPage />} />
+        <Route path="about" element={<AboutPage />} />
+        <Route path="login" element={<Login />} />
+        <Route path="signup" element={<Register />} />
       </Route>
 
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+      {/* Legacy redirects — keep old URLs working */}
+      <Route path="/register" element={<Navigate to="/signup" replace />} />
+      <Route path="/services" element={<Navigate to="/features" replace />} />
+      <Route path="/contact" element={<Navigate to="/about" replace />} />
+      <Route path="/dashboard" element={<Navigate to="/app/overview" replace />} />
+      <Route path="/dashboard/*" element={<Navigate to="/app/overview" replace />} />
+      <Route path="/admin" element={<Navigate to="/app/admin" replace />} />
+      <Route path="/admin/*" element={<Navigate to="/app/admin" replace />} />
 
+      {/* ── Protected app routes ──────────────────────────────── */}
       <Route
-        path="/dashboard"
+        path="/app"
         element={
-          <ProtectedRoute roles={['user']}>
+          <ProtectedRoute>
             <DashboardLayout />
           </ProtectedRoute>
         }
       >
-        <Route index element={<UserDashboard />} />
+        {/* User routes */}
+        <Route index element={<Navigate to="/app/overview" replace />} />
+        <Route path="overview" element={<UserDashboard />} />
         <Route path="book" element={<BookingWizard />} />
         <Route path="appointments" element={<MyAppointments />} />
         <Route path="payments" element={<MyPayments />} />
         <Route path="tickets" element={<MyTickets />} />
         <Route path="notifications" element={<MyNotifications />} />
         <Route path="profile" element={<MyProfile />} />
+
+        {/* Admin-only routes */}
+        <Route
+          path="admin"
+          element={<ProtectedRoute roles={['admin']}><AdminOverview /></ProtectedRoute>}
+        />
+        <Route
+          path="admin/users"
+          element={<ProtectedRoute roles={['admin']}><AdminUsers /></ProtectedRoute>}
+        />
+        <Route
+          path="admin/appointments"
+          element={<ProtectedRoute roles={['admin']}><AdminAppointments /></ProtectedRoute>}
+        />
+        <Route
+          path="admin/tickets"
+          element={<ProtectedRoute roles={['admin', 'support']}><TicketsAdmin /></ProtectedRoute>}
+        />
+
+        {/* Support routes */}
+        <Route
+          path="support"
+          element={<ProtectedRoute roles={['support', 'admin']}><SupportDashboard /></ProtectedRoute>}
+        />
       </Route>
 
-      <Route
-        path="/admin"
-        element={
-          <ProtectedRoute roles={['admin']}>
-            <DashboardLayout />
-          </ProtectedRoute>
-        }
-      >
-        <Route index element={<AdminOverview />} />
-        <Route path="users" element={<AdminUsers />} />
-        <Route path="appointments" element={<AdminAppointments />} />
-        <Route path="tickets" element={<TicketsAdmin />} />
-      </Route>
-
-      <Route
-        path="/support"
-        element={
-          <ProtectedRoute roles={['support']}>
-            <DashboardLayout />
-          </ProtectedRoute>
-        }
-      >
-        <Route index element={<SupportDashboard />} />
-        <Route path="tickets" element={<TicketsAdmin />} />
-      </Route>
-
+      {/* Catch-all */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

@@ -3,6 +3,7 @@ import Razorpay from 'razorpay';
 import { supabase } from '../supabase/client.js';
 import { createMeetEvent } from '../services/googleService.js';
 import { sendMail } from '../services/mailService.js';
+import { appointmentConfirmedPaid } from '../services/emailTemplates.js';
 import { pushNotification } from './notificationController.js';
 
 const getInstance = () =>
@@ -123,13 +124,7 @@ export const verifyPayment = async (req, res) => {
       sendMail({
         to: appt.email,
         subject: 'BookFlow — Appointment confirmed',
-        html: `
-          <h2>Your appointment is confirmed ✅</h2>
-          <p><strong>Category:</strong> ${appt.category}</p>
-          <p><strong>Mode:</strong> ${appt.mode}</p>
-          <p><strong>Date / Time:</strong> ${appt.date} at ${appt.time}</p>
-          ${meetLink ? `<p><strong>Google Meet:</strong> <a href="${meetLink}">${meetLink}</a></p>` : ''}
-          <p>Thanks for booking with BookFlow.</p>`,
+        html: appointmentConfirmedPaid({ category: appt.category, mode: appt.mode, date: appt.date, time: appt.time, fee: appt.fee, meetLink }),
       }).catch((e) => console.error('mail failed', e.message));
     }
 

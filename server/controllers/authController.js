@@ -51,3 +51,24 @@ export const login = async (req, res) => {
 export const me = async (req, res) => {
   res.json({ user: req.user });
 };
+
+export const updateProfile = async (req, res) => {
+  try {
+    const { name, phone } = req.body;
+    const patch = { updated_at: new Date().toISOString() };
+    if (name) patch.name = name;
+    if (phone !== undefined) patch.phone = phone;
+    if (req.file) patch.profile_image = `/uploads/${req.file.filename}`;
+
+    const { data, error } = await supabase
+      .from('users')
+      .update(patch)
+      .eq('id', req.user.id)
+      .select('id, name, email, role, phone, profile_image')
+      .single();
+    if (error) return res.status(500).json({ message: error.message });
+    res.json({ user: data });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};

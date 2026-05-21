@@ -1,22 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light dark; }
+:root { color-scheme: light; }
 html, body, #root { height: 100%; }
-body { font-family: 'Inter', system-ui, sans-serif; @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  @apply bg-slate-50 text-slate-900;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-slate-200 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-slate-300; }
 
 @layer components {
+
+  /* ── Glass ──────────────────────────────────────────────── */
   .glass {
-    @apply bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10 shadow-xl;
+    @apply bg-white/95 backdrop-blur-md border border-slate-200/80;
   }
+
+  /* ── Cards ─────────────────────────────────────────────── */
+  .card {
+    @apply bg-white rounded-xl border border-slate-200;
+    box-shadow: 0 1px 3px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.04);
+  }
+  .card-hover {
+    @apply card transition-all duration-200 cursor-pointer;
+  }
+  .card-hover:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
+    @apply -translate-y-0.5;
+  }
+
+  /* ── Buttons ────────────────────────────────────────────── */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium transition shadow-sm;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5
+           rounded-lg font-medium text-sm transition-all duration-150
+           focus:outline-none focus:ring-2 focus:ring-offset-2 select-none;
   }
-  .btn-primary { @apply btn bg-brand-500 text-white hover:bg-brand-600; }
-  .btn-ghost { @apply btn bg-white/70 dark:bg-white/5 hover:bg-white; }
+  .btn-primary {
+    @apply btn bg-blue-600 text-white hover:bg-blue-700
+           active:scale-[.98] focus:ring-blue-500;
+    box-shadow: 0 1px 2px rgba(37,99,235,.25), 0 1px 3px rgba(37,99,235,.1);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 2px 4px rgba(37,99,235,.30);
+  }
+  .btn-secondary {
+    @apply btn bg-white text-slate-700 border border-slate-300
+           hover:bg-slate-50 active:scale-[.98] focus:ring-slate-400;
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100 focus:ring-slate-300;
+  }
+  .btn-danger {
+    @apply btn bg-red-500 text-white hover:bg-red-600 focus:ring-red-400;
+  }
+  .btn-icon {
+    @apply w-9 h-9 flex items-center justify-center rounded-lg
+           text-slate-500 hover:bg-slate-100 hover:text-slate-700
+           transition-colors duration-150;
+  }
+
+  /* ── Inputs ─────────────────────────────────────────────── */
   .input {
-    @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-white/5 focus:outline-none focus:ring-2 focus:ring-brand-500/40;
+    @apply w-full px-3.5 py-2.5 rounded-lg text-sm
+           border border-slate-300 bg-white
+           text-slate-900 placeholder:text-slate-400
+           focus:outline-none focus:ring-2 focus:ring-blue-500/20
+           focus:border-blue-500
+           transition-all duration-150;
   }
-  .card { @apply glass rounded-2xl p-6; }
+  .input-label {
+    @apply block text-xs font-semibold text-slate-600
+           uppercase tracking-wider mb-1.5;
+  }
+
+  /* ── Badges ─────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5
+           rounded-full text-xs font-medium;
+  }
+  .badge-green  { @apply badge bg-emerald-50 text-emerald-700 border border-emerald-100; }
+  .badge-amber  { @apply badge bg-amber-50 text-amber-700 border border-amber-100; }
+  .badge-red    { @apply badge bg-red-50 text-red-600 border border-red-100; }
+  .badge-blue   { @apply badge bg-blue-50 text-blue-700 border border-blue-100; }
+  .badge-purple { @apply badge bg-violet-50 text-violet-700 border border-violet-100; }
+  .badge-slate  { @apply badge bg-slate-100 text-slate-600; }
+
+  /* ── Step indicator ─────────────────────────────────────── */
+  .step-dot {
+    @apply w-9 h-9 rounded-full grid place-items-center text-sm font-semibold
+           transition-all duration-300;
+  }
+  .step-dot-done    { @apply bg-emerald-500 text-white; }
+  .step-dot-active  { @apply bg-blue-600 text-white; box-shadow: 0 0 0 4px rgba(37,99,235,.15); }
+  .step-dot-pending { @apply bg-slate-100 text-slate-400 border border-slate-200; }
+
+  /* ── Sidebar nav ────────────────────────────────────────── */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg text-sm
+           font-medium transition-all duration-150 cursor-pointer select-none;
+  }
+  .nav-item-active { @apply bg-blue-50 text-blue-700; }
+  .nav-item-idle   { @apply text-slate-600 hover:bg-slate-100 hover:text-slate-900; }
+
+  /* ── Section headers ────────────────────────────────────── */
+  .section-title { @apply text-base font-semibold text-slate-900; }
+  .section-sub   { @apply text-sm text-slate-500; }
+
+  /* ── Divider ────────────────────────────────────────────── */
+  .divider { @apply border-t border-slate-200; }
+
+  /* ── Offer card ─────────────────────────────────────────── */
+  .offer-card {
+    @apply rounded-xl p-4 relative overflow-hidden cursor-pointer
+           transition-transform duration-200 hover:-translate-y-0.5;
+  }
 }
